@@ -1,0 +1,26 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // Создаем хэш-таблицу для хранения чисел и их индексов
+        Map<Integer, Integer> numMap = new HashMap<>();
+        
+        for (int i = 0; i < nums.length; i++) {
+            // Вычисляем дополнение, необходимое для достижения target
+            int complement = target - nums[i];
+            
+            // Проверяем, есть ли дополнение уже в хэш-таблице
+            if (numMap.containsKey(complement)) {
+                // Возвращаем индексы текущего элемента и его дополнения
+                return new int[] {numMap.get(complement), i};
+            }
+            
+            // Добавляем текущий элемент и его индекс в хэш-таблицу
+            numMap.put(nums[i], i);
+        }
+        
+        // Теоретически, сюда мы никогда не дойдем, так как по условию всегда есть решение
+        throw new IllegalArgumentException("No two sum solution");
+    }
+}
